@@ -1,0 +1,16 @@
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfplan
+crash.log
+
+# Python
+.venv/
+__pycache__/
+.env
+
+# Google Cloud credentials
+gha-creds-*.json
+*_credentials*.json
