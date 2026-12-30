@@ -1,9 +1,9 @@
 name: CI
 on:
   push:
-    branches: [ "main" ]
+    branches: ["main"]
   pull_request:
-    branches: [ "main" ]
+    branches: ["main"]
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
@@ -25,6 +25,7 @@ jobs:
       - name: Show path
         run: pwd
       - name: Authenticate to Google Cloud
+        id: auth
         uses: google-github-actions/auth@v3
         with:
           workload_identity_provider: ${{ vars.WIF_PROVIDER }}
@@ -33,7 +34,11 @@ jobs:
           export_environment_variables: true
       - name: Terraform Init
         run: terraform init
+        env:
+          GOOGLE_BACKEND_CREDENTIALS: ${{ steps.auth.outputs.credentials_file_path }}
         working-directory: /home/runner/work/wsb-cloudproject/wsb-cloudproject/terraform/infra
       - name: Terraform Validate
         run: terraform validate
+        env:
+          GOOGLE_BACKEND_CREDENTIALS: ${{ steps.auth.outputs.credentials_file_path }}
         working-directory: /home/runner/work/wsb-cloudproject/wsb-cloudproject/terraform/infra
