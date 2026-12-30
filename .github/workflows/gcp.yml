@@ -31,5 +31,7 @@ jobs:
           service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
       - name: Terraform Init
         run: terraform init
+        working-directory: /home/runner/work/wsb-cloudproject/wsb-cloudproject/terraform/infra
       - name: Terraform Validate
         run: terraform validate
+        working-directory: /home/runner/work/wsb-cloudproject/wsb-cloudproject/terraform/infra
