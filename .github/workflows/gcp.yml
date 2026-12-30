@@ -37,8 +37,13 @@ jobs:
         env:
           GOOGLE_BACKEND_CREDENTIALS: ${{ steps.auth.outputs.credentials_file_path }}
         working-directory: /home/runner/work/wsb-cloudproject/wsb-cloudproject/terraform/infra
-      - name: Terraform Validate
+      - name: Terraform Validate Infra
         run: terraform validate
+        env:
+          GOOGLE_BACKEND_CREDENTIALS: ${{ steps.auth.outputs.credentials_file_path }}
+        working-directory: /home/runner/work/wsb-cloudproject/wsb-cloudproject/terraform/infra
+      - name: Terraform Plan Infra
+        run: terraform plan
         env:
           GOOGLE_BACKEND_CREDENTIALS: ${{ steps.auth.outputs.credentials_file_path }}
         working-directory: /home/runner/work/wsb-cloudproject/wsb-cloudproject/terraform/infra
