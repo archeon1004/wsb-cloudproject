@@ -29,6 +29,8 @@ jobs:
         with:
           workload_identity_provider: ${{ vars.WIF_PROVIDER }}
           service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+          create_credentials_file: true
+          export_environment_variables: true
       - name: Terraform Init
         run: terraform init
         working-directory: /home/runner/work/wsb-cloudproject/wsb-cloudproject/terraform/infra
