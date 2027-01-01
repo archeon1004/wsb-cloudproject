@@ -45,7 +45,7 @@ jobs:
         env:
           GOOGLE_BACKEND_CREDENTIALS: ${{ steps.auth.outputs.credentials_file_path }}
       - name: Terraform Plan Infra
-        run: terraform plan  -input=false -var="deploy_cloud_run=false" -out=tfplan
+        run: terraform plan  -input=false -out=tfplan
         env:
           GOOGLE_BACKEND_CREDENTIALS: ${{ steps.auth.outputs.credentials_file_path }}
       - name: Terraform Plan Apply
