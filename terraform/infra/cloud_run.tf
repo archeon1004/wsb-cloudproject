@@ -2,7 +2,7 @@ resource "google_cloud_run_v2_service" "cloud_run" {
   name     = var.cloud_run_name
   location = var.region
   labels = local.common_labels
-  count = var.cloud_run_name ? 1 : 0
+  count = var.deploy_cloud_run ? 1 : 0
   template {
     # Runtime service account
 

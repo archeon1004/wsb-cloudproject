@@ -29,8 +29,12 @@ jobs:
                 echo "Image URI: ${IMAGE_URI}"
                 echo "Commit SHA: ${GITHUB_SHA}"
                 echo "Full image: ${IMAGE_URI}:${GITHUB_SHA}"
+              env:
+               IMAGE_URI: ${{ vars.REGISTRY_URI }}/lang-app
             - name: Build Docker image
               run: |
                 docker build \
-                -t $IMAGE_URI:${{ github.sha }} \
+                -t "${IMAGE_URI}:${GITHUB_SHA}" \
                 ./app
+              env:
+               IMAGE_URI: ${{ vars.REGISTRY_URI }}/lang-app
