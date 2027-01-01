@@ -4,13 +4,21 @@ resource "google_storage_bucket" "file_storage" {
   location                    = var.storage_location
   storage_class               = "STANDARD"
   uniform_bucket_level_access = true       #disables manual ACLs, permissions managed through IAM
-  public_access_prevention    = "enforced" #we do not want anyone to check on the state
+  public_access_prevention    = "enforced" #we do not want to expose files externally
   force_destroy               = false      #thats default but just to be aware that destroy does not empties the bucket
   versioning {
-    enabled = true
+    enabled = false
   }
   lifecycle {
     prevent_destroy = true
+  }
+  lifecycle_rule {
+    condition {
+      age = 1
+    }
+    action {
+      type = "Delete"
+    }
   }
   labels = {
     env        = var.label_env
