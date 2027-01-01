@@ -1,4 +1,4 @@
-fastapi
-uvicorn
-google-cloud-speech
-python-multipart
+fastapi==0.170.6
+uvicorn==0.58.0
+google-cloud-speech==2.41.0
+python-multipart==0.0.37
