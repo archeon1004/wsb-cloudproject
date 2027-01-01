@@ -24,6 +24,11 @@ jobs:
             - name: Configure Docker authentication
               run: |
                 gcloud auth configure-docker europe-west1-docker.pkg.dev --quiet
+            - name: Debug Docker variables
+              run: |
+                echo "Image URI: ${IMAGE_URI}"
+                echo "Commit SHA: ${GITHUB_SHA}"
+                echo "Full image: ${IMAGE_URI}:${GITHUB_SHA}"
             - name: Build Docker image
               run: |
                 docker build \
