@@ -20,9 +20,5 @@ resource "google_storage_bucket" "file_storage" {
       type = "Delete"
     }
   }
-  labels = {
-    env        = var.label_env
-    managed_by = var.label_managed_by
-    purpose    = var.label_purpose
-  }
+  labels = local.common_labels
 }

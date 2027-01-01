@@ -10,3 +10,19 @@ jobs:
             - uses: actions/checkout@v4
             - name: test
               run: pwd
+            - name: Authenticate to Google Cloud
+              id: auth
+              uses: google-github-actions/auth@v3
+              with:
+                    workload_identity_provider: ${{ vars.WIF_PROVIDER }}
+                    service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+                    create_credentials_file: true
+                    export_environment_variables: true
+            - name: Configure Docker authentication
+              run: |
+                gcloud auth configure-docker europe-west1-docker.pkg.dev --quiet
+            - name: Build Docker image
+              run: |
+                docker build \
+                -t $IMAGE_URI:${{ github.sha }} \
+                ./app

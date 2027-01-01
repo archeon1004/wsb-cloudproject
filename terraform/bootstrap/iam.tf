@@ -38,3 +38,19 @@ resource "google_storage_bucket_iam_member" "github_state" {
   role   = "roles/storage.objectAdmin"
   member = "serviceAccount:${google_service_account.github_actions.email}"
 }
+resource "google_project_iam_member" "github_permissions" {
+  for_each = local.github_project_roles
+
+  project = var.project_name
+  role    = each.value
+  member  = "serviceAccount:${google_service_account.github_actions.email}"
+}
+locals {
+  github_project_roles = toset([
+    "roles/run.developer",
+    "roles/artifactregistry.admin",
+    "roles/serviceusage.serviceUsageAdmin",
+    "roles/iam.serviceAccountAdmin",
+    "roles/storage.admin",
+  ])
+}

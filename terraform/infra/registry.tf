@@ -1,11 +1,8 @@
-resource "google_artifact_registry_repository" "gcp_registry" {
+resource "google_artifact_registry_repository" "gcp_container_registry" {
   project       = var.project_name
   location      = var.region
   repository_id = var.registry_id
   format        = var.registry_format
-  labels = {
-    env        = var.label_env
-    managed_by = var.label_managed_by
-    purpose    = var.label_purpose
-  }
+  labels = local.common_labels
+  depends_on = [google_project_service.required_services]
 }

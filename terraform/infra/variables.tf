@@ -40,3 +40,20 @@ variable "registry_format" {
   type    = string
   default = "DOCKER"
 }
+variable "cloud_run_name" {
+  type    = string
+  default = "deft-tube-425620-g8-cloud-run-instance"
+}
+variable "image_ver" {
+  type    = string
+  default = "v1"
+}
+variable "iam_lang_app_svc_name" {
+  type = string
+default = "lang-app-runtime"
+}
+variable "deploy_cloud_run" {
+  description = "Whether to provision Cloud Run"
+  type        = bool
+  default     = false
+}
