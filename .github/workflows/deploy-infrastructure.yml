@@ -15,7 +15,9 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-
+    defaults:
+      run:
+        working-directory: terraform/infra
     # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
       # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
@@ -36,19 +38,15 @@ jobs:
         run: terraform init
         env:
           GOOGLE_BACKEND_CREDENTIALS: ${{ steps.auth.outputs.credentials_file_path }}
-        working-directory: /home/runner/work/wsb-cloudproject/wsb-cloudproject/terraform/infra
       - name: Terraform Validate Infra
         run: terraform validate
         env:
           GOOGLE_BACKEND_CREDENTIALS: ${{ steps.auth.outputs.credentials_file_path }}
-        working-directory: /home/runner/work/wsb-cloudproject/wsb-cloudproject/terraform/infra
       - name: Terraform Plan Infra
         run: terraform plan
         env:
           GOOGLE_BACKEND_CREDENTIALS: ${{ steps.auth.outputs.credentials_file_path }}
-        working-directory: /home/runner/work/wsb-cloudproject/wsb-cloudproject/terraform/infra
       - name: Terraform Plan Apply
         run: terraform plan -var="deploy_cloud_run=false"
         env:
           GOOGLE_BACKEND_CREDENTIALS: ${{ steps.auth.outputs.credentials_file_path }}
-        working-directory: /home/runner/work/wsb-cloudproject/wsb-cloudproject/terraform/infra
