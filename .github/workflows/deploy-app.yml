@@ -1,6 +1,9 @@
-name: Deploy-App
+name: Build-And-Push-App
 on:
     workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
 jobs:
     build:
         runs-on: ubuntu-latest

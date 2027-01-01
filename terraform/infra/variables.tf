@@ -52,6 +52,10 @@ variable "iam_lang_app_svc_name" {
   type = string
 default = "lang-app-runtime"
 }
+variable "iam_lang_app_svc_display_name" {
+  type = string
+    default = "Cloud Run Runtime Service Account"
+}
 variable "deploy_cloud_run" {
   description = "Whether to provision Cloud Run"
   type        = bool
