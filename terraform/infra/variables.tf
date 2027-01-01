@@ -55,7 +55,7 @@ variable "iam_lang_app_svc_display_name" {
 variable "deploy_cloud_run" {
   description = "Whether to provision Cloud Run"
   type        = bool
-  default     = false
+  default     = true
 }
 variable "github_sa_email" {
   type        = string
