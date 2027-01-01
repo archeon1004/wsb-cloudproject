@@ -6,7 +6,7 @@ variable "project_name" {
 variable "region" {
   type        = string
   description = "GCP region - use europe west"
-  default     = "europe-west"
+  default     = "europe-west1"
 }
 variable "storage_location" {
   type    = string
