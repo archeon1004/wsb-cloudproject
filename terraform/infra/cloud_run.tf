@@ -4,7 +4,7 @@ resource "google_cloud_run_v2_service" "cloud_run" {
   labels              = local.common_labels
   ingress             = "INGRESS_TRAFFIC_ALL"
   deletion_protection = false
-  #count               = var.deploy_cloud_run ? 1 : 0
+  count               = var.deploy_cloud_run ? 1 : 0
   template {
     service_account                  = google_service_account.lang_detect_api_svc.email
     timeout                          = "30s"
