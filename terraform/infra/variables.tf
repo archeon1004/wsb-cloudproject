@@ -26,11 +26,7 @@ variable "label_managed_by" {
 }
 variable "label_purpose" {
   type    = string
-  default = "AppUsage"
-}
-variable "iam_svc_runaccont_name" {
-  type    = string
-  default = "cloudrun-account-svc"
+  default = "app-usage"
 }
 variable "registry_id" {
   type    = string
@@ -46,18 +42,22 @@ variable "cloud_run_name" {
 }
 variable "image_ver" {
   type    = string
-  default = "v1"
+  default = "1.0"
 }
 variable "iam_lang_app_svc_name" {
-  type = string
-default = "lang-app-runtime"
+  type    = string
+  default = "lang-app-runtime"
 }
 variable "iam_lang_app_svc_display_name" {
-  type = string
-    default = "Cloud Run Runtime Service Account"
+  type    = string
+  default = "Cloud Run Runtime Service Account"
 }
 variable "deploy_cloud_run" {
   description = "Whether to provision Cloud Run"
   type        = bool
   default     = false
+}
+variable "github_sa_email" {
+  type        = string
+  description = "GitHub Actions deployment service account email"
 }

@@ -1,4 +1,4 @@
-resource "google_storage_bucket" "file_storage" {
+resource "google_storage_bucket" "recording_storage" {
   # checkov:skip=CKV_GCP_62: Initial bucket(bootstrap)
   name                        = var.storage_name
   location                    = var.storage_location

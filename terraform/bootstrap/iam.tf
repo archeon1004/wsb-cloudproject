@@ -51,6 +51,27 @@ locals {
     "roles/artifactregistry.admin",
     "roles/serviceusage.serviceUsageAdmin",
     "roles/iam.serviceAccountAdmin",
+    #"roles/resourcemanager.projectIamAdmin",
+    #"roles/iam.serviceAccountUser",
     "roles/storage.admin",
   ])
+}
+resource "google_project_iam_member" "github_limited_iam_admin" {
+  project = var.project_name
+  role    = "roles/resourcemanager.projectIamAdmin"
+  member  = "serviceAccount:${google_service_account.github_actions.email}"
+
+  condition {
+    title       = "LimitedApplicationIAM"
+    description = "Allow GitHub to manage application-specific roles"
+
+    expression = <<-EOT
+      api.getAttribute(
+        'iam.googleapis.com/modifiedGrantsByRole', []
+      ).hasOnly([
+        'roles/speech.client',
+        'roles/recaptchaenterprise.agent'
+      ])
+    EOT
+  }
 }
